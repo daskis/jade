@@ -1,0 +1,52 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation files('lib/jade.jar')
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src']
+        }
+    }
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+// Запуск системы подбора кадров
+task runRecruitment(type: JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'jade.Boot'
+    args = ['-gui', '-agents',
+        'position1:recruitment.PositionAgent(1,850,35,10000);' +
+        'position2:recruitment.PositionAgent(2,900,40,12000);' +
+        'position3:recruitment.PositionAgent(3,1000,40,15000);' +
+        'position4:recruitment.PositionAgent(4,700,45,7500);' +
+        'position5:recruitment.PositionAgent(5,770,50,8000);' +
+        'applicant1:recruitment.ApplicantAgent(1,800,33);' +
+        'applicant2:recruitment.ApplicantAgent(2,720,42);' +
+        'applicant3:recruitment.ApplicantAgent(3,1100,38);' +
+        'applicant4:recruitment.ApplicantAgent(4,850,46);' +
+        'applicant5:recruitment.ApplicantAgent(5,920,35);' +
+        'applicant6:recruitment.ApplicantAgent(6,800,44);' +
+        'hr:recruitment.HRManagerAgent'
+    ]
+}
+
+// Запуск только GUI JADE
+task runJadeGui(type: JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'jade.Boot'
+    args = ['-gui']
+}

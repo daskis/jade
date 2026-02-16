@@ -1,0 +1,46 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation files('lib/jade.jar')
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src']
+        }
+    }
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+// Task to run PingPong agents
+task runPingPong(type: JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'jade.Boot'
+    args = ['-gui', '-agents', 'agentA:A.AMain;agentB:B.BClass']
+}
+
+// Task to run BookTrading
+task runBookTrading(type: JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'jade.Boot'
+    args = ['-gui', '-agents', 'seller1:bookTrading.BookSellerAgent;seller2:bookTrading.BookSellerAgent;buyer:bookTrading.BookBuyerAgent(Java_Programming)']
+}
+
+// Task to just start JADE GUI
+task runJadeGui(type: JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'jade.Boot'
+    args = ['-gui']
+}

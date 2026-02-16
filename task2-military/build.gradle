@@ -1,0 +1,46 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation files('lib/jade.jar')
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src']
+        }
+    }
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+// Запуск симуляции военной техники
+task runMilitary(type: JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'jade.Boot'
+    args = ['-gui', '-agents',
+        'controlCenter:military.ControlCenterAgent;' +
+        'drone1:military.DroneAgent(1);' +
+        'drone2:military.DroneAgent(2);' +
+        'vehicle1:military.VehicleAgent(1);' +
+        'vehicle2:military.VehicleAgent(2);' +
+        'battlefield:military.BattlefieldAgent'
+    ]
+}
+
+// Запуск только GUI JADE
+task runJadeGui(type: JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'jade.Boot'
+    args = ['-gui']
+}
